@@ -1,0 +1,1005 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+
+/* =================================
+   COLOR PALETTE
+================================= */
+
+:root {
+  --background: #090910;
+  --surface: #14131e;
+  --accent: #a78bfa;
+  --secondary: #ec4899;
+  --light-purple: #c4b5fd;
+  --text: #ffffff;
+  --muted: #aaa6b8;
+  --border: #ffffff15;
+}
+
+
+/* =================================
+   GENERAL SETTINGS
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.7;
+}
+
+h1, h2, h3, .logo, .footer-logo {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--background);
+}
+
+
+/* =================================
+   NAVIGATION
+================================= */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #090910e6;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+  max-width: 1200px;
+  margin: auto;
+  padding: 22px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  color: var(--accent);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+
+/* =================================
+   HERO / HOMEPAGE
+================================= */
+
+.hero {
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  max-width: 1200px;
+  margin: auto;
+  padding: 100px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 750px;
+  animation: fadeIn 1.2s ease-out;
+}
+
+.eyebrow,
+.section-label {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+
+.hero h1 {
+  font-size: clamp(52px, 11vw, 135px);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  margin: 30px 0;
+}
+
+.hero h1 span,
+.section h2 span {
+  color: var(--accent);
+}
+
+.hero h2 {
+  font-size: clamp(22px, 3vw, 35px);
+  color: var(--light-purple);
+  font-weight: 500;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.hero-description {
+  max-width: 600px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+
+/* =================================
+   ANIMATED PURPLE GLOW
+================================= */
+
+.hero-glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  right: -80px;
+  top: 15%;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    #8b5cf6,
+    #4c1d95,
+    transparent 70%
+  );
+
+  filter: blur(65px);
+  opacity: 0.45;
+  animation: float 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+
+/* =================================
+   BUTTONS
+================================= */
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.primary {
+  background: linear-gradient(
+    135deg, #6d28d9, #7c3aed
+  );
+  color: white;
+}
+
+.primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 30px #a78bfa70;
+}
+
+.secondary {
+  border: 1px solid var(--accent);
+  color: var(--light-purple);
+}
+
+.secondary:hover {
+  background: #a78bfa15;
+  transform: translateY(-3px);
+}
+
+
+/* =================================
+   GENERAL SECTIONS
+================================= */
+
+.section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 90px 40px;
+  border-top: 1px solid var(--border);
+}
+
+.section h2 {
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.2;
+  letter-spacing: -2px;
+  margin: 15px 0 40px;
+}
+
+.section p {
+  color: var(--muted);
+}
+
+.section .section-label {
+  color: var(--accent);
+}
+
+
+/* =================================
+   ABOUT ME
+================================= */
+
+.about p:not(.section-label) {
+  max-width: 800px;
+  font-size: 17px;
+  margin-bottom: 22px;
+}
+
+blockquote {
+  max-width: 800px;
+  margin: 35px 0 0;
+  padding: 20px 25px;
+  border-left: 3px solid var(--accent);
+
+  background: linear-gradient(
+    90deg, #a78bfa12, transparent
+  );
+
+  color: var(--light-purple);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(19px, 3vw, 25px);
+  font-weight: 500;
+}
+
+
+/* =================================
+   GRID LAYOUTS
+================================= */
+
+.journey-grid,
+.expertise-grid,
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+
+/* =================================
+   GLASS EFFECT CARDS
+================================= */
+
+.journey-card,
+.skill-card,
+.project-card {
+  padding: 30px;
+  background: linear-gradient(
+    145deg,
+    #181524,
+    #111119
+  );
+
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  position: relative;
+  transition: 0.35s ease;
+}
+
+.journey-card:hover,
+.skill-card:hover,
+.project-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--accent);
+  box-shadow: 0 15px 40px #8b5cf625;
+}
+
+.card-icon {
+  color: var(--accent);
+  font-size: 35px;
+  margin-bottom: 20px;
+}
+
+.card-label {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.journey-card h3,
+.skill-card h3,
+.project-card h3 {
+  font-size: 23px;
+  line-height: 1.3;
+  margin: 20px 0 15px;
+}
+
+.journey-card p,
+.project-card p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+
+/* =================================
+   PROFESSIONAL SKILLS
+================================= */
+
+.skill-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 25px 0 0;
+}
+
+.skill-card li {
+  display: flex;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.skill-card li::before {
+  content: "✦";
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.skill-card li:last-child {
+  border-bottom: none;
+}
+
+
+/* =================================
+   TECHNOLOGY STACK
+================================= */
+
+.platform-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.platform-list span {
+  color: var(--light-purple);
+  background: #a78bfa0a;
+  border: 1px solid #a78bfa25;
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-size: 14px;
+  transition: 0.3s ease;
+}
+
+.platform-list span:hover {
+  background: #a78bfa20;
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 20px #a78bfa15;
+}
+
+
+/* =================================
+   PROJECT PORTFOLIO
+================================= */
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tag {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: #a78bfa15;
+  color: var(--light-purple);
+  font-size: 11px;
+  border: 1px solid #a78bfa30;
+}
+
+.project-tools {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--accent);
+  font-size: 12px;
+  line-height: 1.8;
+  width: 100%;
+}
+
+
+/* =================================
+   CONTACT SECTION
+================================= */
+
+.contact {
+  text-align: center;
+  padding-top: 110px;
+  padding-bottom: 110px;
+
+  background: radial-gradient(
+    ellipse at bottom,
+    #8b5cf615,
+    transparent 70%
+  );
+}
+
+.contact h2 {
+  font-size: clamp(40px, 7vw, 70px);
+}
+
+.contact-intro {
+  max-width: 550px;
+  margin: 0 auto 40px;
+}
+
+.contact-options {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 650px;
+  margin: 40px auto;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+
+  background: linear-gradient(
+    145deg, #1b1629, #111119
+  );
+
+  border: 1px solid #a78bfa25;
+  border-radius: 18px;
+  text-align: left;
+  transition: 0.3s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 35px #a78bfa20;
+}
+
+.contact-icon {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #a78bfa15;
+  border: 1px solid #a78bfa25;
+  border-radius: 15px;
+  color: var(--accent);
+  font-size: 28px;
+}
+
+.linkedin-icon {
+  font-size: 23px;
+  font-weight: 700;
+  font-family: Arial, sans-serif;
+}
+
+.contact-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-details h3 {
+  font-size: 18px;
+  color: white;
+  margin: 0 0 5px;
+}
+
+.contact-details p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.contact-arrow {
+  color: var(--accent);
+  font-size: 25px;
+  transition: 0.3s ease;
+}
+
+.contact-card:hover .contact-arrow {
+  transform: translate(3px, -3px);
+}
+
+
+/* =================================
+   COPY EMAIL BUTTON
+================================= */
+
+.copy-email-btn {
+  padding: 12px 24px;
+  border-radius: 30px;
+  border: 1px solid #a78bfa50;
+  background: transparent;
+  color: var(--light-purple);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.copy-email-btn:hover {
+  background: #a78bfa15;
+  border-color: var(--accent);
+}
+
+.contact #copy-status {
+  min-height: 25px;
+  margin-top: 15px;
+  font-size: 13px;
+  color: #4ade80;
+  overflow-wrap: anywhere;
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.footer-logo {
+  color: var(--accent);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -2px;
+}
+
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes float {
+
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(50px);
+  }
+
+}
+
+@keyframes fadeIn {
+
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+
+/* =================================
+   TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 1000px) {
+
+  .journey-grid,
+  .expertise-grid,
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 650px) {
+
+  .journey-grid,
+  .expertise-grid,
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .navbar {
+    padding: 18px 20px;
+  }
+
+  .nav-links {
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 80px 24px;
+    min-height: 75vh;
+  }
+
+  .hero h1 {
+    font-size: clamp(45px, 12vw, 75px);
+  }
+
+  .eyebrow,
+  .section-label {
+    letter-spacing: 2px;
+  }
+
+  .section {
+    padding: 60px 24px;
+  }
+
+  .hero-glow {
+    width: 300px;
+    height: 300px;
+    opacity: 0.3;
+  }
+
+  .contact-card {
+    padding: 18px;
+    gap: 12px;
+  }
+
+  .contact-icon {
+    width: 45px;
+    height: 45px;
+    font-size: 22px;
+  }
+
+  .contact-details h3 {
+    font-size: 16px;
+  }
+
+  .contact-details p {
+    font-size: 12px;
+  }
+
+}
+
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}
+/* PROFESSIONAL JOURNEY LAYOUT */
+
+.journey-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 22px;
+}
+
+.journey-card {
+  flex: 0 0 calc((100% - 44px) / 3);
+  min-width: 0;
+}
+
+/* Tablet: Two cards, third centered below */
+
+@media (max-width: 900px) {
+  .journey-card {
+    flex-basis: calc((100% - 22px) / 2);
+  }
+}
+
+/* Mobile: All cards stacked vertically */
+
+@media (max-width: 600px) {
+  .journey-card {
+    flex-basis: 100%;
+  }
+}
+/* AREAS OF EXPERTISE LAYOUT */
+
+.expertise-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 22px;
+}
+
+.skill-card {
+  flex: 0 0 calc((100% - 44px) / 3);
+  min-width: 0;
+}
+
+/* Tablet: Two cards, third centered underneath */
+
+@media (max-width: 900px) {
+  .skill-card {
+    flex-basis: calc((100% - 22px) / 2);
+  }
+}
+
+/* Mobile: All cards stacked vertically */
+
+@media (max-width: 600px) {
+  .skill-card {
+    flex-basis: 100%;
+  }
+} 
+
+/* =================================
+   TECHNOLOGY STACK - BENTO GRID
+================================= */
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+
+/* TECHNOLOGY CONTAINERS */
+
+.tech-container {
+  padding: 30px;
+  min-width: 0;
+
+  background: linear-gradient(
+    145deg,
+    #191525,
+    #111119
+  );
+
+  border: 1px solid #a78bfa25;
+  border-radius: 22px;
+
+  transition: 0.35s ease;
+}
+
+.tech-container:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+  box-shadow: 0 15px 40px #8b5cf620;
+}
+
+
+/* MICROSOFT FEATURED CONTAINER */
+
+.microsoft-container {
+  grid-column: 1 / -1;
+
+  background: radial-gradient(
+    ellipse at top right,
+    #8b5cf615,
+    transparent 65%
+  ),
+  linear-gradient(
+    145deg,
+    #191525,
+    #111119
+  );
+
+  border-color: #a78bfa45;
+}
+
+
+/* CONTAINER HEADINGS */
+
+.tech-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.tech-heading h3 {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0;
+}
+
+
+/* CATEGORY ICONS */
+
+.tech-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+
+  background: #a78bfa12;
+  border: 1px solid #a78bfa25;
+  border-radius: 12px;
+
+  color: var(--accent);
+  font-size: 23px;
+  font-weight: 600;
+}
+
+
+/* MICROSOFT LOGO */
+
+.microsoft-logo {
+  display: grid;
+  grid-template-columns: repeat(2, 10px);
+  grid-template-rows: repeat(2, 10px);
+  gap: 3px;
+}
+
+.microsoft-logo span:nth-child(1) {
+  background: #f25022;
+}
+
+.microsoft-logo span:nth-child(2) {
+  background: #7fba00;
+}
+
+.microsoft-logo span:nth-child(3) {
+  background: #00a4ef;
+}
+
+.microsoft-logo span:nth-child(4) {
+  background: #ffb900;
+}
+
+
+/* TECHNOLOGY BADGES */
+
+.tech-container .platform-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tech-container .platform-list span {
+  display: inline-block;
+
+  padding: 9px 16px;
+  border-radius: 25px;
+
+  background: #a78bfa0a;
+  border: 1px solid #a78bfa25;
+
+  color: var(--light-purple);
+  font-size: 13px;
+  line-height: 1.5;
+
+  transition: 0.3s ease;
+}
+
+.tech-container .platform-list span:hover {
+  background: #a78bfa20;
+  border-color: var(--accent);
+  box-shadow: 0 0 15px #a78bfa20;
+  transform: translateY(-3px);
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+
+  .tech-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tech-container {
+    padding: 24px;
+  }
+
+  .tech-heading h3 {
+    font-size: 19px;
+  }
+
+  .tech-container .platform-list span {
+    font-size: 12px;
+    padding: 8px 13px;
+  }
+
+}
+.microsoft-logo span {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 1px;
+}
+
+.microsoft-logo span:nth-child(1) {
+  background: #ddd6fe;
+}
+
+.microsoft-logo span:nth-child(2) {
+  background: #a78bfa;
+}
+
+.microsoft-logo span:nth-child(3) {
+  background: #8b5cf6;
+}
+
+.microsoft-logo span:nth-child(4) {
+  background: #6d28d9;
+}
+/* Center Microsoft Icon */
+
+.microsoft-logo {
+  display: grid;
+  grid-template-columns: repeat(2, 11px);
+  grid-template-rows: repeat(2, 11px);
+  gap: 3px;
+  place-content: center;
+  place-items: center;
+}
+
+.microsoft-logo span {
+  display: block;
+  width: 11px;
+  height: 11px;
+}
